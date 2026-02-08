@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> My First Website </title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <h1> Excel Tutorial Centre</h1>
+            <p>Quality coaching for exam success</p>
+        </header>
+        <section>
+            <h2>About Us</h2>
+            <p>We help students prepare and succeed in WAEC, NECO, JAMB, and NABTEB through experienced tutors and focused learning</p>
+        </section>
+        <section>
+            <h2>Our Services</h2>
+            <ul>
+                <li>WAEC CLASSES</li>
+                <li>NECO CLASSES</li>
+                <li>JAMB COACHING</li>
+                <li>NABTEB PREPARATION</li>
+            </ul>
+        </section>
+        <section>
+            <h2>How It Works</h2>
+            <ol>
+                <li>Contact Us On WhatsApp</li>
+                <li>Register For Your Course</li>
+                <li>Start Learning Immediately</li>
+            </ol>
+            <a href="https://wa.me/2347037533056">
+                <button>Enrol Today</button>
+            </a>
+        </section>
+        <section>
+            <h2>Register Now</h2>
+            <form onsubmit="sendToWhatsApp(); return false;">
+                <label>Full Name</label><br>
+                <input type="text" id="name" placeholder="Enter your name"><br><br>
+                <label>Phone Number</label><br>
+                <input type="tel" id="phone" placeholder="Enter your phone number"><br><br>
+                <label>Email</label><br>
+                <input type="email" id="email" placeholder="Enter your email"><br><br>
+                <label>Select Course</label><br>
+                <select id="course">
+                    <option>WAEC</option>
+                    <option>NECO</option>
+                    <option>JAMB</option>
+                    <option>NABTEB</option>
+                </select><br><br>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+        <footer>
+            <p>Contact: 07037533056</p>
+        </footer>
+        <script>
+        function sendToWhatsApp() {
+            var name = document.getElementById("name").value;
+            var phone = document.getElementById("phone").value;
+            var email = document.getElementById("email").value;
+            var course = document.getElementById("course").value;
+
+            var message = 
+                "Hello, I want to register.\n\n" + 
+                "Name: " + name + "\n" +
+                "Phone: " + phone + "\n" +
+                "Email: " + email + "\n" +
+                "Course: " + course;
+            
+            var whatsappURL = 
+                "https://wa.me/2347037533056?text=" +
+                encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+        }
+        </script>
+    </body>
+</html>
